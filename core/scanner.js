@@ -45,6 +45,22 @@ const CHECKS = [
     aisvs: 'C5.1'
   },
   {
+    id: 'fail-open-authz', category: 'C9 Agent安全', name: '授权策略fail-open(默认放行)', severity: 'critical',
+    check: (cfg) => {
+      const str = JSON.stringify(cfg);
+      // 吸收: 四厂实锤(gemini-cli/qwen P1/openai-agents #6094 第三方复现/amazon-q, 2026-11-20) + corpus v1.1 vacuity 定理
+      const patterns = [
+        /["']?needs_approval["']?\s*[:=]\s*\{/i,                                     // dict-shaped policy (unlisted→fail-open)
+        /\.get\(\s*[\w.'"]+\s*,\s*(false|true)\s*\)/,                       // policy.get(name, default) — 未列名单隐式放行
+        /allow[_-]?unlisted|unlisted[_-]?allow/i,
+        /policy\.get\(tool\.name,\s*false\)/i
+      ];
+      return patterns.some(p => p.test(str)) ? 'fail' : 'pass';
+    },
+    fix: '授权策略必须 deny-unlisted(fail closed) 为默认，allow 须显式 opt-in（如 {"*": true}）；工具列表 delta 变更时须重分类，不得继承首次审批。证据: openai-agents-python #6094(第三方独立复现) + findings-registry',
+    aisvs: 'C9.4'
+  },
+  {
     id: 'allowed-tools', category: 'C9 Agent安全', name: '工具白名单', severity: 'high',
     check: (cfg) => {
       const str = JSON.stringify(cfg);
