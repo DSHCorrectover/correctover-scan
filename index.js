@@ -118,11 +118,11 @@ function formatResults(results, stats, filename) {
   if (stats.fail > 0 || stats.score < 60) {
     lines.push(`${c.yellow}${c.bold}⚡ Score too low? CCS Pro generates formal compliance reports.${c.reset}`);
     lines.push(`${c.dim}   Enterprise: real-time runtime protection + Token guarantee${c.reset}`);
-    lines.push(`${c.cyan}   → Upgrade: https://correctover.com/checkout${c.reset}`);
+    lines.push(`${c.cyan}   → Upgrade: https://correctover.com/checkout${c.reset} ${c.dim}(instant Payoneer cashier for the $2,500 founding engagement)${c.reset}`);
   } else {
     lines.push(`${c.green}✓ Good score! Get a formal compliance certificate with CCS Pro.${c.reset}`);
     lines.push(`${c.dim}  Audit reports · Team dashboard · Custom rules · SOC 2 ready${c.reset}`);
-    lines.push(`${c.cyan}  → https://correctover.com/checkout${c.reset}`);
+    lines.push(`${c.cyan}  → https://correctover.com/checkout${c.reset} ${c.dim}(instant Payoneer cashier for the $2,500 founding engagement)${c.reset}`);
   }
   lines.push(`${c.dim}Enterprise: runtime SDK + Token guarantee → https://correctover.com${c.reset}`);
   lines.push('');
@@ -196,10 +196,10 @@ function formatBundleResults(bundle, baseLabel) {
   if (stats.fail > 0 || stats.score < 60) {
     lines.push(`${c.yellow}${c.bold}⚡ Critical findings present. CCS Pro generates formal compliance reports.${c.reset}`);
     lines.push(`${c.dim}   Enterprise: real-time runtime protection + Token guarantee${c.reset}`);
-    lines.push(`${c.cyan}   → Upgrade: https://correctover.com/checkout${c.reset}`);
+    lines.push(`${c.cyan}   → Upgrade: https://correctover.com/checkout${c.reset} ${c.dim}(instant Payoneer cashier for the $2,500 founding engagement)${c.reset}`);
   } else {
     lines.push(`${c.green}✓ No critical signals! Get a formal compliance certificate with CCS Pro.${c.reset}`);
-    lines.push(`${c.cyan}  → https://correctover.com/checkout${c.reset}`);
+    lines.push(`${c.cyan}  → https://correctover.com/checkout${c.reset} ${c.dim}(instant Payoneer cashier for the $2,500 founding engagement)${c.reset}`);
   }
   lines.push(`${c.dim}Manual bundle audit (116-rule deep review): https://dshcorrectover.github.io/agent-audit/${c.reset}`);
   lines.push('');
