@@ -1,0 +1,31 @@
+name: Paid Verification Inquiry
+description: Request a paid, single-scope authorization evidence check (fixed price quoted after scope confirmation; prepayment to start).
+title: "[Paid] "
+labels: ["paid"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Paid engagement inquiry.** Single-scope authorization evidence check — signed, offline-reproducible evidence pack + written conclusion.
+        Fixed price is quoted on scope confirmation (async, by email). **Prepayment required to begin.** No calls.
+  - type: input
+    attributes:
+      label: Proposed scope
+      description: What exact authorization boundary or component should be verified?
+      placeholder: e.g. tool-call authorization path in [component]
+    validations: { required: true }
+  - type: textarea
+    attributes:
+      label: Current authorization / logging situation
+      description: How are decisions currently made and recorded?
+    validations: { required: true }
+  - type: textarea
+    attributes:
+      label: Desired timeline
+    validations: { required: false }
+  - type: checkboxes
+    attributes:
+      label: Confirmation
+      options:
+        - label: I understand this is a paid engagement — fixed price quoted after scope confirmation, prepayment required to start.
+          required: true
