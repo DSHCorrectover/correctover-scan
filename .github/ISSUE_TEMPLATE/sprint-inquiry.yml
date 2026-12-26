@@ -1,0 +1,33 @@
+name: Sprint Inquiry
+description: Paid Sprint Verification ($4,800)
+title: "[Sprint] "
+labels: ["sprint", "paid"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Sprint Verification** — fixed price **$4,800**.
+        Single-scope authorization evidence check: signed, offline-reproducible evidence pack + written conclusion.
+        Prepayment required to begin after scope is confirmed. Asynchronous only.
+  - type: input
+    attributes:
+      label: Exact scope
+      description: Which authorization boundary or component should be verified?
+      placeholder: e.g. tool-call authorization decision path in [specific component]
+    validations: { required: true }
+  - type: textarea
+    attributes:
+      label: Current authorization and recording situation
+      description: How are these decisions currently made and logged?
+    validations: { required: true }
+  - type: textarea
+    attributes:
+      label: Constraints or notes
+      description: Access limits, timeline, NDA, etc.
+    validations: { required: false }
+  - type: checkboxes
+    attributes:
+      label: Confirmation
+      options:
+        - label: I understand this is a paid engagement at the fixed price of $4,800 and prepayment is required to start.
+          required: true
