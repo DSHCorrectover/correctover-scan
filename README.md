@@ -96,3 +96,7 @@ Auto-detects `.cursor/mcp.json`, `claude_desktop_config.json`, `.claude/mcp.json
 **wangguigui@correctover.com**
 
 Subject line suggestion: `CCS audit scoping — [your MCP / agent surface]`
+
+## Community
+
+Questions, vector requests, evidence cases: [Discussions](https://github.com/DSHCorrectover/correctover-scan/discussions/3) — reproducible or it didn't happen; attribution to implementers; no vendor marketing.
