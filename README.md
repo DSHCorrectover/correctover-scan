@@ -4,6 +4,12 @@
 
 **The gap:** your MCP/agent control plane does authentication and policy — but nothing proves a tool call stayed inside the authorization actually granted, in a form your auditor can re-verify offline. **We close that gap**: five binding checks, two independent verifiers, signed byte-level reproducible dossier (SOC 2 CC6-8 / EU AI Act / ISO 42001).
 
+### Paid — Sprint Verification
+
+Single-scope authorization evidence check. **Fixed price: $4,800.** Deliverable: signed, offline-reproducible evidence pack + written conclusion. Prepayment after scope confirmation; asynchronous only.
+
+→ [Open a Sprint Inquiry issue](https://github.com/DSHCorrectover/correctover-scan/issues/new?template=sprint-inquiry.yml) · or email wangguigui@correctover.com with the exact scope.
+
 → [**Reproducibility Pilot — two slots this quarter, request via issue**](https://github.com/DSHCorrectover/correctover-scan/issues/new?template=pilot-request.yml) · [Engagement details](https://dshcorrectover.github.io/correctover-recovery-admission/services.html)
 
 [![Rekor anchored](https://img.shields.io/badge/Rekor%20anchored-logIndex%202697131671-1455A3)](https://search.sigstore.dev/?logIndex=2697131671)
