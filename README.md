@@ -2,7 +2,9 @@
 
 > Notes, vectors, and replay scripts for our upstream verification work are collected at [correctover-api.pages.dev/battlefield](https://correctover-api.pages.dev/battlefield)
 
-[**Commercial verification engagements — court-ready dossier**](https://dshcorrectover.github.io/correctover-recovery-admission/services.html) · [**Independent audit & conformance**](https://dshcorrectover.github.io/correctover-recovery-admission/services.html)
+**The gap:** your MCP/agent control plane does authentication and policy — but nothing proves a tool call stayed inside the authorization actually granted, in a form your auditor can re-verify offline. **We close that gap**: five binding checks, two independent verifiers, signed byte-level reproducible dossier (SOC 2 CC6-8 / EU AI Act / ISO 42001).
+
+→ [**Reproducibility Pilot — two slots this quarter, request via issue**](https://github.com/DSHCorrectover/correctover-scan/issues/new?template=pilot-request.yml) · [Engagement details](https://dshcorrectover.github.io/correctover-recovery-admission/services.html)
 
 [![Rekor anchored](https://img.shields.io/badge/Rekor%20anchored-logIndex%202697131671-1455A3)](https://search.sigstore.dev/?logIndex=2697131671)
 ![npm](https://img.shields.io/npm/v/correctover-scan)
