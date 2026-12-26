@@ -1,0 +1,36 @@
+name: Reproducibility Pilot request
+description: Request a two-week independent verification pilot on your live MCP/agent deployment.
+title: "[Pilot] <your-org>/<deployment>"
+labels: ["pilot"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **What this is:** a two-week, single-deployment-face independent verification engagement. We run five binding checks (subject / params / tool / freshness / verdict integrity) with two independently written verifiers and a zero-disagreement requirement, and ship a signed, byte-level reproducible dossier mapped to SOC 2 CC6-8 / EU AI Act Art.12/15 / ISO 42001.
+        **The exchange:** pilot-rate engagement (lowest point we will ever offer) in exchange for a citable case reference — anonymized ("a payments-infrastructure company") or with logo, your choice, agreed before work starts.
+        **Why we run it:** to complete our reproducibility loop with a first citable real delivery. Stated plainly, not as a favor.
+  - type: input
+    attributes:
+      label: Deployment description
+      description: What runs on MCP — product surface, rough tool-call volume, deployment environment. No secrets.
+    validations: { required: true }
+  - type: dropdown
+    attributes:
+      label: What triggers your need for third-party verification?
+      options:
+        - Customer/procurement asked for it
+        - SOC 2 / ISO 42001 audit window
+        - EU AI Act Art.12/15 obligation (2026-08 approaching)
+        - Post-incident verification
+        - Other
+    validations: { required: true }
+  - type: dropdown
+    attributes:
+      label: Case reference preference
+      options: ["Anonymized industry descriptor", "Logo + problem type + result", "Internal use unless we name you"]
+    validations: { required: true }
+  - type: textarea
+    attributes:
+      label: Contact
+      description: Company email we should reach (async only — we do not do calls).
+    validations: { required: true }
