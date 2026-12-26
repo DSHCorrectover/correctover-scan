@@ -34,3 +34,11 @@ body:
       label: Contact
       description: Company email we should reach (async only — we do not do calls).
     validations: { required: true }
+  - type: checkboxes
+    attributes:
+      label: Confirmation
+      options:
+        - label: I understand this is a pilot in exchange for a citable (desensitized or logo, per my selection above) case reference — not a standard commercial engagement.
+          required: true
+        - label: I can provide sufficient access or artifacts for a reproducible verification within an agreed scope.
+          required: true
