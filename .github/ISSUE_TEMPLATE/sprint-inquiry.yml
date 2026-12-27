@@ -1,13 +1,13 @@
-name: Sprint Inquiry
-description: Paid Sprint Verification ($4,800)
-title: "[Sprint] "
+name: Scoping Inquiry — independent verification & continuous conformance
+description: Paid verification engagements (independent verification / continuous conformance) — scoped quotes per pillar
+title: "[Scoping] "
 labels: ["sprint", "paid"]
 body:
   - type: markdown
     attributes:
       value: |
-        **Sprint Verification** — fixed price **$4,800**.
-        Single-scope authorization evidence check: signed, offline-reproducible evidence pack + written conclusion.
+        **Independent verification & continuous conformance** — scoped quotes per pillar.
+        Pillar 1: independent third-party verification (signed, offline-replayable evidence packs, dispute dossiers, execution-vs-report divergence evidence). Pillar 2: continuous conformance (CI gate re-run per release, DOI-registered cross-implementation vector corpus). No one-off audit engagements.
         Prepayment required to begin after scope is confirmed. Asynchronous only.
   - type: input
     attributes:
@@ -29,5 +29,5 @@ body:
     attributes:
       label: Confirmation
       options:
-        - label: I understand this is a paid engagement at the fixed price of $4,800 and prepayment is required to start.
+        - label: I understand this is a paid engagement scoped per pillar and that prepayment is required to start.
           required: true
