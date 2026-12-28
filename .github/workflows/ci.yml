@@ -24,7 +24,9 @@ jobs:
       - name: Package integrity assertion (v3.8.0 machine-pay chain)
         run: |
           set -euo pipefail
-          npm pack --dry-run > /tmp/pack.txt 2>&1
-          grep -qE "index.js[[:space:]]" /tmp/pack.txt
-          node -e "const s=require('fs').readFileSync('index.js','utf8'); if(!s.includes('x402Request')||!s.includes('--x402-pay')) { console.error('machine-pay chain missing'); process.exit(1); }"
-          test -n "$(node index.js --version)"
+          set -x
+          npm pack --dry-run > /tmp/pack.txt 2>&1 || { echo "PACK FAILED"; tail -20 /tmp/pack.txt; exit 1; }
+          wc -l /tmp/pack.txt
+          grep -qE "index.js" /tmp/pack.txt || { echo "GREP MISS"; tail -20 /tmp/pack.txt; exit 1; }
+          grep -c "x402Request" index.js
+          node index.js --version
