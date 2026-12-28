@@ -1,17 +1,15 @@
 # Changelog
 
-## v3.5.0 — Secret-detection rule expansion (verified against real-world leak vectors)
+## [3.8.0] - 2026-12-28
 
-### Fixed
-- **`sk_live_` / `sk_test_` keys were invisible to the scanner.** The Stripe-style pattern only matched `sk-` (hyphen). Underscore variants (`sk_live_…`, `sk_test_…`) — the exact format Stripe issues — never fired. New pattern: `sk_(live|test)_…`.
-- **Database connection strings with embedded passwords were not detected at all.** `postgres://user:pass@host`, `mongodb://`, `mysql://`, `redis://`, `amqp(s)://`, `mssql://` credentials now fire a critical `cred-exposure` finding. The password segment tolerates literal `@` characters (greedy match to the last `@` before the host).
+### Added — x402 machine-payable deep audit
+- `correctover-scan --deep <url>`: one command from scan to paid deep audit.
+  POSTs the target to the pro endpoint; on 402 prints the payment-required
+  payload (pay_to / price_usdc / network / next_step) so an x402 agent wallet
+  can pay directly and retry with `--x402-pay <b64>` (base64 X-PAYMENT header).
+- Endpoint unreachable / non-2xx paths never charge and exit 2 with a clear message.
+- Payment is verified server-side; a forged X-PAYMENT is rejected (mutation-tested).
 
-### Changed
-- CLI banner version now tracks `package.json` (was hardcoded to an older value).
-
-### Verification
-- Live leak vector test: Stripe `sk_live_` key + PG connection string with `@`-containing password + MongoDB URI → all detected as critical `cred-exposure` findings (line-accurate).
-- Regression suite: all tests passed (benign-context suppression, finding grounding, beautify/discovery unchanged).
-
-### Known behavior (unchanged, by design)
-- AWS doc-example keys (`AKIA…EXAMPLE`) are still suppressed as placeholder context — documented behavior, not a defect.
+## [3.7.0] - 2026-12-28
+- Anonymous run counter (disclosed; opt-out via CORRECTOVER_NO_TELEMETRY).
+- Free output slimming; x402 machine-purchase CTA line.

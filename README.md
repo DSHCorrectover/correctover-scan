@@ -2,15 +2,7 @@
 
 > Notes, vectors, and replay scripts for our upstream verification work are collected at [correctover-api.pages.dev/battlefield](https://correctover-api.pages.dev/battlefield)
 
-**The gap:** your MCP/agent control plane does authentication and policy — but nothing proves a tool call stayed inside the authorization actually granted, in a form your auditor can re-verify offline. **We close that gap**: five binding checks, two independent verifiers, signed byte-level reproducible dossier (SOC 2 CC6-8 / EU AI Act / ISO 42001).
-
-### Paid — Sprint Verification
-
-Single-scope authorization evidence check. **Fixed price: $4,800.** Deliverable: signed, offline-reproducible evidence pack + written conclusion. Prepayment after scope confirmation; asynchronous only.
-
-→ [Open a Sprint Inquiry issue](https://github.com/DSHCorrectover/correctover-scan/issues/new?template=sprint-inquiry.yml) · or email wangguigui@correctover.com with the exact scope.
-
-→ [**Reproducibility Pilot — two slots this quarter, request via issue**](https://github.com/DSHCorrectover/correctover-scan/issues/new?template=pilot-request.yml) · [Engagement details](https://dshcorrectover.github.io/correctover-recovery-admission/services.html)
+[**Commercial verification engagements — court-ready dossier**](https://dshcorrectover.github.io/correctover-recovery-admission/services.html) · [**Independent audit & conformance**](https://dshcorrectover.github.io/correctover-recovery-admission/services.html)
 
 [![Rekor anchored](https://img.shields.io/badge/Rekor%20anchored-logIndex%202697131671-1455A3)](https://search.sigstore.dev/?logIndex=2697131671)
 ![npm](https://img.shields.io/npm/v/correctover-scan)
@@ -97,6 +89,27 @@ Auto-detects `.cursor/mcp.json`, `claude_desktop_config.json`, `.claude/mcp.json
 
 Subject line suggestion: `CCS audit scoping — [your MCP / agent surface]`
 
-## Community
 
-Questions, vector requests, evidence cases: [Discussions](https://github.com/DSHCorrectover/correctover-scan/discussions/3) — reproducible or it didn't happen; attribution to implementers; no vendor marketing.
+## Telemetry (disclosed)
+
+This tool sends **one anonymous counter per scan run** to our public stats endpoint (no personal data, no hostname, no file paths, no scan contents — just "a run happened, N checks executed"). It is fire-and-forget and never blocks or fails the scan. Opt out: run with `CORRECTOVER_NO_TELEMETRY=1`.
+
+## Machine-payable deep audit (x402)
+
+Agents can go from scan to paid deep audit in one command:
+
+```
+npx correctover-scan --deep https://your-mcp-endpoint/mcp
+```
+
+Returns an x402 `402 Payment Required` quote (USDC on Base, pay_to address
+included). Pay per the x402 spec, then:
+
+```
+npx correctover-scan --deep https://your-mcp-endpoint/mcp --x402-pay <base64 X-PAYMENT>
+```
+
+Delivers the deep verdict: free-tier probes + verifier-divergence corpus vector
+cross-check (P-SL1/P2/P3/P-A1) with an embedded settlement receipt. Discovery
+document: `https://correctover-api.pages.dev/.well-known/x402.json`.
+

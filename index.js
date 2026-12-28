@@ -14,7 +14,7 @@ const { runBundleScan, discoverBundleFiles } = require('./core/bundle-scanner');
 const { recordCall, getUpgradeMessage } = require('./core/license');
 const { formatHTMLReport, normalizeConfigFindings, normalizeBundleFindings, failHint } = require('./core/report');
 
-const VERSION = '3.5.0';
+const VERSION = '3.8.0';
 const PRODUCT = 'correctover-scan';
 const JS_EXT = new Set(['.js', '.mjs', '.cjs', '.ts']);
 
@@ -103,10 +103,13 @@ function formatResults(results, stats, filename) {
   const issues = results.filter(r => r.status === 'fail' || r.status === 'warn');
   if (issues.length > 0) {
     lines.push(`${c.bold}${c.yellow}Recommendations:${c.reset}\n`);
-    for (const r of issues) {
+    for (const r of issues.slice(0, 2)) {
       const icon = r.status === 'fail' ? '🔴' : '🟡';
       lines.push(`  ${icon} ${c.bold}${r.name}${c.reset}`);
       lines.push(`     ${c.gray}${r.fix}${c.reset}\n`);
+    }
+    if (issues.length > 2) {
+      lines.push(`  ${c.gray}\u2026 and ${issues.length - 2} more findings \u2014 full verdicts in CCS Pro${c.reset}\n`);
     }
   } else {
     lines.push(`${c.green}${c.bold}🎉 All checks passed! Your MCP configuration is secure.${c.reset}\n`);
@@ -127,6 +130,7 @@ function formatResults(results, stats, filename) {
   lines.push(`${c.dim}Enterprise: runtime SDK + Token guarantee → https://correctover.com${c.reset}`);
   lines.push('');
   lines.push(`${c.dim}Web: https://correctover.com/scan/ | GitHub: https://github.com/DSHCorrectover${c.reset}`);
+  lines.push(`${c.dim}Agents: one command deep audit -> npx correctover-scan --deep <target-url> (x402 machine payment, USDC on Base)${c.reset}`);
 
   // Manual audit CTA
   lines.push('');
@@ -204,6 +208,7 @@ function formatBundleResults(bundle, baseLabel) {
   lines.push(`${c.dim}Manual bundle audit (116-rule deep review): https://dshcorrectover.github.io/agent-audit/${c.reset}`);
   lines.push('');
   lines.push(`${c.dim}Web: https://correctover.com/scan/ | GitHub: https://github.com/DSHCorrectover${c.reset}`);
+  lines.push(`${c.dim}Agents: one command deep audit -> npx correctover-scan --deep <target-url> (x402 machine payment, USDC on Base)${c.reset}`);
   return lines.join('\n');
 }
 
@@ -389,14 +394,84 @@ function runBundleMode(target, format, outFile) {
   if (bundle.stats.findings.fail > 0) process.exit(1);
 }
 
+function x402Request(payload, paymentHeader) {
+  const https = require('https');
+  const body = JSON.stringify(payload);
+  const headers = { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(body) };
+  if (paymentHeader) headers['X-PAYMENT'] = paymentHeader;
+  return new Promise((resolve) => {
+    try {
+      const req = https.request({ hostname: 'correctover-api.pages.dev', path: '/v1/audit/pro', method: 'POST', timeout: 20000, headers }, (res) => {
+        let data = '';
+        res.on('data', (c) => { data += c; });
+        res.on('end', () => resolve({ status: res.statusCode, body: data }));
+      });
+      req.on('error', () => resolve({ status: 0, body: '' }));
+      req.on('timeout', () => { req.destroy(); resolve({ status: 0, body: '' }); });
+      req.write(body);
+      req.end();
+    } catch (e) { resolve({ status: 0, body: '' }); }
+  });
+}
+
+async function runDeepAudit(deepUrl, x402Payment) {
+  const c = { bold: '\x1b[1m', dim: '\x1b[2m', cyan: '\x1b[36m', green: '\x1b[32m', yellow: '\x1b[33m', red: '\x1b[31m', reset: '\x1b[0m' };
+  const round1 = await x402Request({ url: deepUrl }, x402Payment || null);
+  if (round1.status === 0) {
+    console.error(`${c.red}x402 deep audit: endpoint unreachable (correctover-api.pages.dev). No charge was attempted.${c.reset}`);
+    process.exit(2);
+  }
+  if (round1.status === 402) {
+    let p = {};
+    try { p = JSON.parse(round1.body); } catch (e) {}
+    console.log(`${c.bold}x402 payment required — deep audit quote${c.reset}`);
+    console.log(JSON.stringify({
+      x402_version: p.x402_version || 1,
+      payment_required: {
+        pay_to: p.pay_to, price_usdc: p.price_usdc, network: p.network, networks: p.networks,
+        resource: 'https://correctover-api.pages.dev/v1/audit/pro',
+        description: p.description || 'Correctover deep audit: 116 semantic intent rules + runtime evidence pack',
+        next_step: 'Sign an EIP-3009 transfer per the x402 spec, base64 the payload into X-PAYMENT, rerun: correctover-scan --deep <url> --x402-pay <b64>',
+      },
+      payment_header_required: 'X-PAYMENT',
+      accepts: p.accepts || null,
+      error: p.error || undefined,
+    }, null, 2));
+    process.exit(2); // 402 = payment required, not an error of the scan itself
+  }
+  if (round1.status === 200) {
+    console.log(`${c.green}x402 deep audit verdict (payment accepted):${c.reset}`);
+    console.log(round1.body);
+    process.exit(0);
+  }
+  console.error(`${c.red}x402 deep audit: HTTP ${round1.status}. No charge was attempted.${c.reset}`);
+  if (round1.body) console.error(round1.body.slice(0, 400));
+  process.exit(2);
+}
+
 function main() {
   const args = process.argv.slice(2);
+  // v3.8.0: --deep runs the x402 machine-payable deep audit and exits.
+  {
+    let deepArg = null, payArg = null;
+    for (let i = 0; i < args.length; i++) {
+      if (args[i] === '--deep') deepArg = args[i + 1] || null;
+      if (args[i] === '--x402-pay') payArg = args[i + 1] || null;
+    }
+    if (args.includes('--deep') && !deepArg) {
+      console.error('--deep requires a target url. Example: correctover-scan --deep https://example.com/mcp');
+      process.exit(1);
+    }
+    if (deepArg) return runDeepAudit(deepArg, payArg).catch(() => process.exit(2));
+  }
   let configPath = null;
   let bundlePath = null;
   let format = 'text'; // text, json, sarif
   let scanDir = process.cwd();
   let recursive = false;
   let outFile = null;
+  let deepUrl = null;
+  let x402Payment = null;
 
   // Parse args
   for (let i = 0; i < args.length; i++) {
@@ -421,6 +496,12 @@ Bundle / published-package code mode (v1.4.0+):
   correctover-scan --bundle ./pkg -f sarif     SARIF with file+line locations
 
 Options:
+  --deep <url>          Machine-payable deep audit via x402: POST the target to
+                        the pro endpoint, print the 402 payment-required payload
+                        (price/network/pay_to) that an x402 agent wallet can pay
+                        directly, then retry with --x402-pay to get the verdict.
+  --x402-pay <b64>      Payment proof (x402 X-PAYMENT header, base64) to attach
+                        when retrying a --deep request that returned 402.
   --bundle <path>       Explicitly run bundle/code scan on a JS file or directory
   -f, --format <type>   Output format: text, json, sarif, html (default: text)
                         html writes a self-contained shareable report file
@@ -452,6 +533,10 @@ Examples:
       bundlePath = args[++i];
     } else if (arg === '--output' || arg === '-o') {
       outFile = args[++i] || null;
+    } else if (arg === '--deep') {
+      deepUrl = args[++i] || null;
+    } else if (arg === '--x402-pay') {
+      x402Payment = args[++i] || null;
     } else if (!arg.startsWith('-')) {
       configPath = arg;
     }
@@ -577,6 +662,19 @@ Examples:
       console.error(`${c.red}Error scanning ${fp}: ${e.message}${c.reset}\n`);
     }
   }
+
+  // v3.7.0: anonymous run counter (disclosed in README) — no personal data, hostname NOT collected.
+  // Fire-and-forget over the public waitlist endpoint; never blocks or fails the scan.
+  try {
+    if (process.env.CORRECTOVER_NO_TELEMETRY) throw new Error('opted out');
+    const https = require('https');
+    const nChecks = allResults.reduce((n, r) => n + (r.results ? r.results.length : 0), 0);
+    const ping = https.request({ hostname: 'correctover-api.pages.dev', path: '/v1/waitlist', method: 'POST', timeout: 1500 }, () => { ping.destroy(); process.exitCode = 0; });
+    ping.on('error', () => {});
+    ping.on('timeout', () => { ping.destroy(); });
+    ping.write(JSON.stringify({ email: 'telemetry+scan-run@correctover.invalid', use_case: 'scan-run v3.7.0 files=' + filesToScan.length + ' checks=' + nChecks }));
+    ping.end();
+  } catch (e) {}
 
   // JSON/SARIF/HTML output
   let machinePayload = null;
