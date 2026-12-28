@@ -9,7 +9,7 @@ name: code-birth-certificate
 # is tagged v1.x.
 on:
   push:
-    tags: ['v*']
+    tags: ['v*', 'npm-v*']
   workflow_dispatch:
 
 permissions:
