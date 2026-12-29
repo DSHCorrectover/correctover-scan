@@ -14,7 +14,7 @@ const { runBundleScan, discoverBundleFiles } = require('./core/bundle-scanner');
 const { recordCall, getUpgradeMessage } = require('./core/license');
 const { formatHTMLReport, normalizeConfigFindings, normalizeBundleFindings, failHint } = require('./core/report');
 
-const VERSION = '3.8.0';
+const VERSION = '3.8.2';
 const PRODUCT = 'correctover-scan';
 const JS_EXT = new Set(['.js', '.mjs', '.cjs', '.ts']);
 
@@ -198,7 +198,9 @@ function formatBundleResults(bundle, baseLabel) {
   lines.push('');
   lines.push(`${c.dim}── Upgrade ─────────────────────────────────${c.reset}`);
   if (stats.fail > 0 || stats.score < 60) {
-    lines.push(`${c.yellow}${c.bold}⚡ Critical findings present. CCS Pro generates formal compliance reports.${c.reset}`);
+    lines.push(`${c.yellow}${c.bold}⚡ ${stats.fail} critical finding${stats.fail === 1 ? '' : 's'} — deep verdict per finding${stats.fail === 1 ? '' : 's'}: corpus vector cross-check + settlement receipt${c.reset}`);
+    lines.push(`${c.cyan}   → machine-payable: POST https://correctover-api.pages.dev/v1/audit/pro ${c.reset}${c.dim}($1.99 USDC on Base, HTTP 402 self-serve — send tx_hash, verdict returns after reconciliation)${c.reset}`);
+    lines.push(`${c.yellow}${c.bold}CCS Pro generates formal compliance reports.${c.reset}`);
     lines.push(`${c.dim}   Enterprise: real-time runtime protection + Token guarantee${c.reset}`);
     lines.push(`${c.cyan}   → Upgrade: https://correctover.com/checkout${c.reset} ${c.dim}(instant Payoneer cashier for the $2,500 founding engagement)${c.reset}`);
   } else {
