@@ -2,6 +2,7 @@
 // v3.8.0 self-contained release gate (replaces lost 3.7.0 test.js).
 // M13 discipline: negative cases included — a bypass must FAIL these checks.
 const { execFileSync } = require('child_process');
+const fs = require('fs');
 const assert = require('assert');
 let pass = 0, fail = 0;
 function runExpect2(argv) {
@@ -13,9 +14,11 @@ function run(name, fn) {
   try { fn(); console.log('PASS', name); pass++; }
   catch (e) { console.error('FAIL', name, '-', String(e.message).slice(0, 160)); fail++; }
 }
-run('version constant = 3.8.0', () => {
-  const src = require('fs').readFileSync(require('path').join(__dirname, 'index.js'), 'utf8');
-  assert(src.includes("const VERSION = '3.8.0'"));
+run('version constant matches package.json (no VERSION drift)', () => {
+  const src = fs.readFileSync('index.js', 'utf8');
+  const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+  const m = src.match(/const VERSION = '([^']+)'/);
+  assert(m && m[1] === pkg.version, `VERSION '${m && m[1]}' != package.json '${pkg.version}'`);
 });
 run('--deep without arg errors out (exit 1)', () => {
   let code = 0, out = '';
