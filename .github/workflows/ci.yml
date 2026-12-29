@@ -21,7 +21,7 @@ jobs:
           node-version: '22'
       - run: npm ci || npm install
       - run: npm test
-      - name: Package integrity assertion (v3.8.0 machine-pay chain)
+      - name: Package integrity assertion (machine-pay chain, version-agnostic)
         run: |
           set -euo pipefail
           set -x
