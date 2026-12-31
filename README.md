@@ -38,6 +38,7 @@ npx -y agent-runtime-guard   # fail-closed tool-call intercept + Ed25519 receipt
 - **66 signed conformance test vectors** — [ccs-conformance-vectors](https://github.com/DSHCorrectover/ccs-conformance-vectors)
 - **Published methodology** — [Zenodo DOI 10.5281/zenodo.21783723](https://doi.org/10.5281/zenodo.21783723)
 - **Human audit** — 116-check methodology: [Agent Output Audit](https://correctover.com/agent-audit.html)
+- **Licensable data behind this tool** — census (42,163 servers, weekly), 229,827-vector ECR library, divergence baselines (Ed25519/PQC, DOI-anchored): [Buy Sheet](https://correctover.pages.dev/buy-sheet)
 
 `correctover-scan` audits MCP configuration used by Claude Code, Claude Desktop, Cursor, VS Code and other agents. It flags credential leaks, SSRF exposure, missing TLS, over-broad tools and related issues — the config problems that become RCE, exfil and injection paths. Runs locally (no upload), CI-friendly, SARIF for GitHub code scanning.
 
